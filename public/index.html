@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"
+    />
+    <title>Side by Side</title>
+    <link rel="icon" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/app.webmanifest" />
+    <meta name="theme-color" content="#e9faf8" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/games.css" />
+    <script type="module" src="/ui.js"></script>
+  </head>
+  <body>
+    <div id="welcome" class="panel">
+      <img class="logo" src="/icons/icon-192.png" alt="" />
+      <h1>Side by Side</h1>
+      <p id="intro">Enter a pairing code from the host computer.</p>
+      <div id="local" hidden>
+        <div id="seats"></div>
+        <button id="pairing" class="sub">Pair another device</button>
+      </div>
+      <form id="login">
+        <input
+          id="code"
+          inputmode="numeric"
+          pattern="[0-9]{8}"
+          autocomplete="one-time-code"
+          placeholder="8-digit code"
+          aria-label="Pairing code"
+          required
+        /><button class="primary">Join</button>
+      </form>
+    </div>
+    <main hidden>
+      <header>
+        <button id="home">
+          <img src="/icons/icon-192.png" alt="" /><strong>Side by Side</strong>
+        </button>
+        <span id="network" role="status"></span
+        ><button
+          id="alerts"
+          aria-label="Enable notifications"
+          title="Notifications"
+        ></button
+        ><button id="account" aria-label="My profile"></button>
+      </header>
+      <div id="hub" class="panel">
+        <aside>
+          <h2>Family</h2>
+          <div id="people"></div>
+        </aside>
+        <section>
+          <div class="row">
+            <div>
+              <small id="kicker">PLAY TOGETHER</small>
+              <h1 id="greeting"></h1>
+            </div>
+            <div class="controls">
+              <button
+                id="voice"
+                aria-label="Voice call"
+                title="Voice call"
+              ></button
+              ><button
+                id="video"
+                aria-label="Video call"
+                title="Video call"
+              ></button>
+            </div>
+          </div>
+          <p id="hint">Pick a game to send an invitation.</p>
+          <div id="choices">
+            <canvas id="picker" aria-label="Game shelf"></canvas>
+            <div id="fallback"></div>
+          </div>
+          <div id="resume"></div>
+          <button hidden id="showWindow">Share a game window</button>
+        </section>
+      </div>
+      <div id="arena" hidden>
+        <div class="row">
+          <button id="back">‹ Games</button>
+          <div>
+            <strong id="gameName"></strong>
+            <div id="turn" role="status"></div>
+          </div>
+          <button id="leave">Leave</button>
+        </div>
+        <div id="board"></div>
+        <div class="controls">
+          <button id="again" class="primary">Play again</button
+          ><button id="gameMic" aria-label="Voice call"></button
+          ><button id="gameCam" aria-label="Video call"></button
+          ><button id="expand" aria-label="Full screen"></button>
+        </div>
+      </div>
+      <section id="watchPanel" hidden class="panel">
+        <div class="row">
+          <strong id="watchTitle"></strong
+          ><button id="closeView" class="red">Stop</button>
+        </div>
+        <video playsinline autoplay muted id="viewPreview" hidden></video>
+        <canvas hidden id="viewCanvas" aria-label="Shared game window"></canvas>
+        <button id="inviteView" class="primary" hidden>Invite to watch</button>
+      </section>
+      <button id="bubble" aria-label="Messages">
+        <span id="badge"></span>
+      </button>
+      <div id="sheet" class="panel" hidden>
+        <div class="row">
+          <h2 id="chatTitle"></h2>
+          <button id="closeChat" aria-label="Close messages">×</button>
+        </div>
+        <div id="threads"></div>
+        <div id="messages" role="log"></div>
+        <div id="quick"></div>
+        <form id="composer">
+          <input
+            aria-label="Message"
+            id="draft"
+            maxlength="500"
+            required
+            placeholder="Write a message…"
+            autocomplete="off"
+          /><button class="primary" aria-label="Send">↑</button>
+        </form>
+      </div>
+      <section id="call" hidden>
+        <video id="remote" autoplay playsinline></video
+        ><video id="selfVideo" autoplay muted playsinline></video>
+        <div id="bar">
+          <strong id="caller"></strong
+          ><button id="mini" aria-label="Resize call">↙</button>
+        </div>
+        <span id="callState"></span>
+        <div class="controls">
+          <button id="mute">Mute</button><button id="camera">Camera</button
+          ><button id="share">Share</button
+          ><button id="end" class="red">End</button>
+        </div>
+      </section>
+      <div id="notices" aria-live="polite"></div>
+    </main>
+    <dialog id="settings">
+      <div class="row">
+        <h2>My profile</h2>
+        <button class="close">×</button>
+      </div>
+      <div id="preview"></div>
+      <input id="name" maxlength="22" aria-label="Display name" />
+      <div id="faces"></div>
+      <div class="row">
+        <button id="photo">Take photo</button
+        ><button id="upload">Upload</button>
+      </div>
+      <input type="file" id="file" accept="image/*" hidden /><input
+        type="file"
+        id="capture"
+        accept="image/*"
+        capture="user"
+        hidden
+      />
+      <label
+        ><input type="checkbox" id="announce" /> Announce incoming calls</label
+      >
+      <div class="row">
+        <button id="logout">Sign out</button><button id="devices">Pair</button
+        ><button id="save" class="primary">Save</button>
+      </div>
+    </dialog>
+    <dialog id="pair">
+      <div class="row">
+        <h2>Pair a device</h2>
+        <button class="close">×</button>
+      </div>
+      <p>
+        Pick a profile. Enter its code on the other device within five minutes.
+        Pairing replaces the previous session for that profile.
+      </p>
+      <div id="pairs"></div>
+      <output id="pairCode"></output>
+    </dialog>
+    <dialog id="confirm">
+      <h2 id="question"></h2>
+      <div class="row">
+        <button class="close">Cancel</button
+        ><button id="yes" class="primary">Invite</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

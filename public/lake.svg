@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b5e7f1"/><stop offset=".65" stop-color="#fff3d3"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#75d3d3"/><stop offset="1" stop-color="#137197"/></linearGradient><path id="tree" d="M0 0l-15 41h7l-14 26h9l-14 30h54L13 67h9L8 41h7Z"/></defs>
+<path fill="url(#sky)" d="M0 0h1440v900H0z"/><circle fill="#fff8cf" cx="1130" cy="246" r="98"/>
+<path fill="#9cccd1" d="M0 370L224 209l184 162 232-147 340 189 238-128 222 131v209H0Z"/>
+<path fill="#78b8be" d="M0 300l311 171 442-173 258 166 429-181v328H0Z"/>
+<path fill="#48999e" d="M0 410q138 25 348 134t762-32l330-100v200H0Z"/>
+<path fill="url(#water)" d="M0 562h1440v338H0z"/>
+<g stroke="#f6ffe8" stroke-width="5" stroke-linecap="round" opacity=".55"><path d="M963 584h257m-170 20h81m-144 34h220m-202 52h55m-164 39h220M130 630h200m-52 86h192m-65 74h80m256 23h107"/></g>
+<g fill="#166677"><use href="#tree" x="42" y="477"/><use href="#tree" x="92" y="511"/><use href="#tree" x="148" y="535"/><path d="M0 540l323 87H0Z"/><use href="#tree" x="1294" y="537"/><use href="#tree" x="1350" y="496"/><use href="#tree" x="1400" y="464"/><path d="M1440 534l-330 109h330Z"/></g>
+<g fill="#104960"><path d="M0 700q100 21 311 200H0ZM1440 730q-186 87-300 170h300Z"/><g transform="translate(48 574) scale(2)"><use href="#tree"/></g><g transform="translate(1380 596) scale(2)"><use href="#tree"/></g></g></svg>

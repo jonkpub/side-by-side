@@ -1,0 +1,16 @@
+[package]
+name="side-hub"
+version="0.1.0"
+edition="2024"
+[lib]
+crate-type=["cdylib","rlib"]
+[dependencies]
+rune={path=".deps/rune/crates/rune", default-features=false, features=["webgl","embedded-sans","cpu-boot"]}
+wasm-bindgen="=0.2.129"
+[patch.crates-io]
+wgpu={path=".deps/rune/vendor/wgpu"}
+wgpu-hal={path=".deps/rune/vendor/wgpu-hal"}
+naga={path=".deps/rune/vendor/naga"}
+[profile.release]
+opt-level="s"
+strip="debuginfo"

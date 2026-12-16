@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+.env*
+/media/side-turn
+.deps/
+target/
+host/pkg/
+public/rune/
+profiles.json*
+.state/
+*.mp4
+__pycache__/
